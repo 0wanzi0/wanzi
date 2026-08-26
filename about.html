@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于丸子 | 邪恶丸子观测站</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://fonts.loli.net/css2?family=ZCOOL+KuaiLe&display=swap"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/data.js"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <span class="wanzi-avatar">丸</span>
+      <span class="font-title text-lg" style="color:var(--pink)">邪恶丸子观测站</span>
+    </a>
+    <div class="flex items-center gap-1">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="videos.html" class="nav-link">视频档案</a>
+      <a href="stats.html" class="nav-link">观测数据</a>
+      <a href="about.html" class="nav-link active">关于丸子</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-3xl mx-auto px-4 mt-12 mb-20">
+
+  <p class="obs-tag mb-1">SECTOR-03 · SUBJECT PROFILE</p>
+  <h1 class="font-title text-4xl mb-10">观察报告：丸子</h1>
+
+  <!-- 观察对象卡 -->
+  <div class="obs-card p-8 mb-8 text-center relative scanline">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+    <div class="wanzi-avatar mx-auto" style="width:5rem;height:5rem;font-size:2.2rem;">丸</div>
+    <h2 class="font-title text-3xl mt-4">邪恶丸子酱_SAMA</h2>
+    <p class="mt-3 text-sm leading-loose" style="color:var(--text-dim)">
+      虾仁汁。<br>
+      腼腆 + 不善言辞，希望大家能天天开心 (◍•ᴗ•◍)<br>
+      此女被压力后会变成脑残，<span class="font-title" style="color:var(--pink)">不许压力丸子！！！！</span>
+    </p>
+  </div>
+
+  <!-- 观察日志 -->
+  <div class="obs-card p-8 mb-8">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+    <h3 class="font-title text-xl mb-5">观察员手记</h3>
+    <div class="space-y-5 text-sm leading-loose" style="color:var(--text-dim)">
+      <p>
+        <span class="obs-tag">OBS-001</span><br>
+        观察对象表面温和无害，笑起来眼睛弯弯。但在夜深人静时会打开剪辑软件，
+        产出一些让观察员后背发凉的东西。<span style="color:var(--text)">建议：保持安全距离投喂。</span>
+      </p>
+      <p>
+        <span class="obs-tag">OBS-002</span><br>
+        该生物对「压力」表现出强烈应激反应，被压力后智力显著下降（自述）。
+        <span style="color:var(--text)">应对方案：不许压力丸子。这是本站第一观测守则。</span>
+      </p>
+      <p>
+        <span class="obs-tag">OBS-003</span><br>
+        虽自称腼腆不善言辞，但持续在 B 站投稿视频与外界交流。
+        <span style="color:var(--text)">结论：邪恶是壳，温柔是核。</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- 互动守则 -->
+  <div class="obs-card p-8">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+    <h3 class="font-title text-xl mb-5">投喂与交流守则</h3>
+    <ul class="space-y-3 text-sm leading-relaxed" style="color:var(--text-dim)">
+      <li>▸ 想投喂：去 B 站给视频一键三连，比什么都香</li>
+      <li>▸ 想说话：B 站评论区或私信，丸子会害羞地看每一条</li>
+      <li>▸ 想带走：长按保存表情包不收版权费（开玩笑的，注明出处拜托啦）</li>
+      <li style="color:var(--red)">✗ 唯一禁止事项：压力丸子</li>
+    </ul>
+    <div class="mt-6 text-center">
+      <a class="btn-pink" x-bind:href="window.SITE_DATA.spaceUrl" target="_blank">▶ 前往 B 站投喂点</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-2">
+    <p>邪恶丸子观测站 · 对邪恶生物的持续观测记录 (◍•ᴗ•◍)</p>
+    <p class="obs-tag">DATA SOURCE: BILIBILI · DAILY SNAPSHOT</p>
+  </div>
+</footer>
+
+</body>
+</html>

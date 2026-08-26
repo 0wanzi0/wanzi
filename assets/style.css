@@ -1,0 +1,180 @@
+/* 邪恶丸子观测站 - 可爱皮 + 暗黑骨 视觉系统 */
+
+:root {
+  --bg: #0e0a16;
+  --bg-soft: #141020;
+  --surface: #1a1230;
+  --surface-2: #211738;
+  --line: rgba(255, 122, 200, 0.16);
+  --pink: #ff7ac8;
+  --pink-deep: #ff5cb8;
+  --purple: #b388ff;
+  --text: #ece2f6;
+  --text-dim: #a89cc4;
+  --text-faint: #6f6390;
+  --green: #7ef0b0;
+  --red: #ff6b81;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(179, 136, 255, 0.10), transparent 60%),
+    radial-gradient(700px 420px at 8% 110%, rgba(255, 122, 200, 0.08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.font-title {
+  font-family: "ZCOOL KuaiLe", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* ---- 顶部导航 ---- */
+.site-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(14, 10, 22, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--text-dim);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  transition: all .25s;
+  font-size: 0.95rem;
+}
+.nav-link:hover { color: var(--text); background: rgba(255,122,200,.08); }
+.nav-link.active {
+  color: var(--pink);
+  background: rgba(255,122,200,.12);
+  box-shadow: inset 0 0 0 1px rgba(255,122,200,.35);
+}
+
+/* 丸子头像 */
+.wanzi-avatar {
+  width: 2.4rem; height: 2.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--pink-deep), var(--purple));
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: "ZCOOL KuaiLe", sans-serif;
+  color: #fff; font-size: 1.1rem;
+  box-shadow: 0 0 14px rgba(255,122,200,.45);
+  border: 2px solid rgba(255,255,255,.25);
+}
+
+/* ---- 观测卡（四角括号） ---- */
+.obs-card {
+  position: relative;
+  background: linear-gradient(160deg, var(--surface), var(--bg-soft));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.obs-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,122,200,.4);
+  box-shadow: 0 8px 30px rgba(255, 92, 184, 0.12);
+}
+.obs-card .corner {
+  position: absolute; width: 14px; height: 14px;
+  border-color: var(--pink); opacity: .55; pointer-events: none;
+}
+.corner.tl { top: 7px; left: 7px; border-top: 2px solid; border-left: 2px solid; }
+.corner.tr { top: 7px; right: 7px; border-top: 2px solid; border-right: 2px solid; }
+.corner.bl { bottom: 7px; left: 7px; border-bottom: 2px solid; border-left: 2px solid; }
+.corner.br { bottom: 7px; right: 7px; border-bottom: 2px solid; border-right: 2px solid; }
+
+/* 观测编号小标签 */
+.obs-tag {
+  font-size: 0.68rem; letter-spacing: 0.18em;
+  color: var(--text-faint);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* ---- 数字大字 ---- */
+.stat-number {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: linear-gradient(120deg, #fff 10%, var(--pink) 55%, var(--purple) 90%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(255,122,200,.25);
+}
+
+/* ---- 主按钮 ---- */
+.btn-pink {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: linear-gradient(120deg, var(--pink-deep), var(--purple));
+  color: #fff; font-weight: 600;
+  padding: .7rem 1.6rem; border-radius: 999px;
+  box-shadow: 0 4px 22px rgba(255, 92, 184, 0.35);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-pink:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255, 92, 184, 0.5); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1px solid rgba(255,122,200,.4);
+  color: var(--pink); padding: .7rem 1.6rem; border-radius: 999px;
+  transition: background .2s;
+}
+.btn-ghost:hover { background: rgba(255,122,200,.1); }
+
+/* ---- 实验室扫描线（hero装饰） ---- */
+.scanline {
+  position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none;
+}
+.scanline::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 90px;
+  background: linear-gradient(180deg, transparent, rgba(255,122,200,.06), transparent);
+  animation: scan 7s linear infinite;
+}
+@keyframes scan { 0% { top: -90px; } 100% { top: 100%; } }
+
+/* 呼吸光点 */
+.pulse-dot {
+  width: 9px; height: 9px; border-radius: 999px;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ---- 视频卡 ---- */
+.video-card { display: block; }
+.video-thumb {
+  aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden;
+  background: linear-gradient(140deg, #241a3e, #171026);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.video-card:hover .video-thumb img { transform: scale(1.05); }
+.play-badge {
+  position: absolute; right: 8px; bottom: 8px;
+  background: rgba(14,10,22,.85); border: 1px solid var(--line);
+  color: var(--text-dim); font-size: .72rem;
+  padding: 2px 8px; border-radius: 999px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+/* ---- 页脚 ---- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--text-faint);
+  font-size: .82rem;
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2c2044; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3c2c5e; }

@@ -1,0 +1,6 @@
+# 敏感文件：绝不入库（SESSDATA 登录凭据）
+scripts/cookie.txt
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视频档案 | 邪恶丸子观测站</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://fonts.loli.net/css2?family=ZCOOL+KuaiLe&display=swap"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/data.js"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <span class="wanzi-avatar">丸</span>
+      <span class="font-title text-lg" style="color:var(--pink)">邪恶丸子观测站</span>
+    </a>
+    <div class="flex items-center gap-1">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="videos.html" class="nav-link active">视频档案</a>
+      <a href="stats.html" class="nav-link">观测数据</a>
+      <a href="about.html" class="nav-link">关于丸子</a>
+    </div>
+  </div>
+</nav>
+
+<main x-data="{
+  d: window.SITE_DATA,
+  q: '',
+  get filtered() {
+    if (!this.q.trim()) return this.d.videos;
+    const k = this.q.trim().toLowerCase();
+    return this.d.videos.filter(v => v.title.toLowerCase().includes(k));
+  },
+  fmtDate(ts) {
+    const dt = new Date(ts * 1000);
+    return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0');
+  }
+}" class="max-w-5xl mx-auto px-4 mt-10">
+
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div>
+      <p class="obs-tag mb-1">SECTOR-01 · VIDEO ARCHIVE</p>
+      <h1 class="font-title text-4xl">视频档案库</h1>
+      <p class="mt-2 text-sm" style="color:var(--text-dim)">丸子的全部作案记录，按发布时间倒序归档。</p>
+    </div>
+    <template x-if="d.videos.length > 0">
+      <div class="relative">
+        <input x-model="q" type="text" placeholder="搜索档案标题…"
+          class="bg-transparent border rounded-full px-5 py-2.5 text-sm w-full md:w-64 focus:outline-none focus:border-pink-400"
+          style="border-color:var(--line); color:var(--text)">
+        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm" style="color:var(--text-faint)">🔍</span>
+      </div>
+    </template>
+  </div>
+
+  <!-- 档案未解锁 -->
+  <template x-if="d.videos.length === 0">
+    <div class="obs-card p-12 text-center">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="text-5xl mb-4">🔒</p>
+      <p class="font-title text-2xl mb-3">档案加密中，解密进度 87%</p>
+      <p class="text-sm leading-relaxed" style="color:var(--text-dim)">
+        观测站与 B 站的数据链路尚未完全建立<br>
+        档案解锁后，丸子的全部视频会自动出现在这里<br><br>
+        <a x-bind:href="d.spaceUrl" target="_blank" class="btn-ghost">先去 B 站空间围观 →</a>
+      </p>
+    </div>
+  </template>
+
+  <!-- 视频列表 -->
+  <template x-if="d.videos.length > 0">
+    <div>
+      <p class="text-xs mb-4" style="color:var(--text-faint)" x-text="'共 ' + d.videos.length + ' 份档案' + (q.trim() ? ' · 命中 ' + filtered.length + ' 份' : '')"></p>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-20">
+        <template x-for="v in filtered" :key="v.bvid">
+          <a class="obs-card video-card p-3" x-bind:href="v.url" target="_blank">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="video-thumb">
+              <img x-bind:src="v.pic" x-bind:alt="v.title" loading="lazy" referrerpolicy="no-referrer">
+              <span class="play-badge" x-text="v.play + ' 播放'"></span>
+            </div>
+            <p class="mt-3 px-1 text-sm font-medium leading-relaxed line-clamp-2" x-text="v.title"></p>
+            <p class="mt-1.5 px-1 pb-1 text-xs flex items-center justify-between" style="color:var(--text-faint)">
+              <span x-text="fmtDate(v.created)"></span>
+              <span x-text="v.duration"></span>
+            </p>
+          </a>
+        </template>
+      </div>
+      <template x-if="filtered.length === 0">
+        <p class="text-center py-16 mb-20" style="color:var(--text-faint)">没有找到匹配的档案 (´･_･`)</p>
+      </template>
+    </div>
+  </template>
+</main>
+
+<footer class="site-footer">
+  <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-2">
+    <p>邪恶丸子观测站 · 对邪恶生物的持续观测记录 (◍•ᴗ•◍)</p>
+    <p class="obs-tag">DATA SOURCE: BILIBILI · DAILY SNAPSHOT</p>
+  </div>
+</footer>
+
+</body>
+</html>

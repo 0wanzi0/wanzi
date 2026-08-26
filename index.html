@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>邪恶丸子观测站 | EVIL WANZI LAB</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://fonts.loli.net/css2?family=ZCOOL+KuaiLe&display=swap"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/data.js"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="site-nav">
+  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <span class="wanzi-avatar">丸</span>
+      <span class="font-title text-lg" style="color:var(--pink)">邪恶丸子观测站</span>
+    </a>
+    <div class="flex items-center gap-1">
+      <a href="index.html" class="nav-link active">首页</a>
+      <a href="videos.html" class="nav-link">视频档案</a>
+      <a href="stats.html" class="nav-link">观测数据</a>
+      <a href="about.html" class="nav-link">关于丸子</a>
+    </div>
+  </div>
+</nav>
+
+<main x-data="{ d: window.SITE_DATA }" class="max-w-5xl mx-auto px-4">
+
+  <!-- Hero -->
+  <section class="relative mt-14 mb-16 text-center scanline rounded-2xl py-10">
+    <p class="obs-tag mb-4">EVIL WANZI LAB · OBSERVATION RECORD · SINCE 2026</p>
+    <h1 class="font-title text-5xl md:text-6xl leading-tight">
+      这里关着一只<span style="color:var(--pink)">邪恶</span>丸子
+    </h1>
+    <p class="mt-5 text-base md:text-lg" style="color:var(--text-dim)">
+      腼腆 · 不善言辞 · 会做视频 · 偶尔脑残<br class="md:hidden">
+      被观测对象：<a x-bind:href="d.spaceUrl" target="_blank" class="underline decoration-dotted hover:text-white" style="color:var(--purple)">邪恶丸子酱_SAMA</a>
+    </p>
+
+    <!-- 粉丝数大字 -->
+    <div class="mt-10 flex flex-col items-center gap-2">
+      <span class="obs-tag">当前信徒数量 / FOLLOWERS</span>
+      <span class="stat-number text-6xl md:text-7xl" x-text="(d.snapshots[d.snapshots.length-1] || {}).follower ?? '—'"></span>
+      <span class="flex items-center gap-2 text-xs" style="color:var(--text-faint)">
+        <span class="pulse-dot"></span>
+        观测进行中 · 更新于 <span x-text="d.updated"></span>
+      </span>
+    </div>
+
+    <div class="mt-9 flex flex-wrap justify-center gap-4">
+      <a class="btn-pink" x-bind:href="d.spaceUrl" target="_blank">▶ 去 B 站投喂</a>
+      <a class="btn-ghost" href="stats.html">📊 查看观测数据</a>
+    </div>
+  </section>
+
+  <!-- 最新视频 -->
+  <section class="mb-16">
+    <div class="flex items-baseline justify-between mb-5">
+      <h2 class="font-title text-2xl">最新作案记录</h2>
+      <a href="videos.html" class="text-sm hover:text-white" style="color:var(--purple)">全部档案 →</a>
+    </div>
+
+    <template x-if="d.videos.length > 0">
+      <div class="grid md:grid-cols-3 gap-5">
+        <template x-for="v in d.videos.slice(0, 3)" :key="v.bvid">
+          <a class="obs-card video-card p-3" x-bind:href="v.url" target="_blank">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div class="video-thumb">
+              <img x-bind:src="v.pic" x-bind:alt="v.title" loading="lazy" referrerpolicy="no-referrer">
+              <span class="play-badge" x-text="v.play + ' 播放'"></span>
+            </div>
+            <p class="mt-3 px-1 pb-1 text-sm leading-relaxed" x-text="v.title"></p>
+          </a>
+        </template>
+      </div>
+    </template>
+
+    <template x-if="d.videos.length === 0">
+      <div class="obs-card p-10 text-center">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <p class="text-4xl mb-3">🔒</p>
+        <p class="font-title text-xl mb-2">视频档案加密中</p>
+        <p class="text-sm" style="color:var(--text-dim)">
+          观测站正在与 B 站建立数据连接，视频档案解锁后自动同步到这里<br>
+          也可以先去 <a x-bind:href="d.spaceUrl" target="_blank" class="underline decoration-dotted" style="color:var(--pink)">B 站空间</a> 直接围观
+        </p>
+      </div>
+    </template>
+  </section>
+
+  <!-- 三大入口 -->
+  <section class="mb-20 grid md:grid-cols-3 gap-5">
+    <a href="videos.html" class="obs-card p-6">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="obs-tag mb-2">SECTOR-01</p>
+      <p class="font-title text-xl mb-2">视频档案库</p>
+      <p class="text-sm" style="color:var(--text-dim)">丸子的全部作案视频，按时间归档。</p>
+    </a>
+    <a href="stats.html" class="obs-card p-6">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="obs-tag mb-2">SECTOR-02</p>
+      <p class="font-title text-xl mb-2">观测数据仓</p>
+      <p class="text-sm" style="color:var(--text-dim)">信徒数量、涨粉曲线、掉粉警报，全在观察之下。</p>
+    </a>
+    <a href="about.html" class="obs-card p-6">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="obs-tag mb-2">SECTOR-03</p>
+      <p class="font-title text-xl mb-2">关于丸子</p>
+      <p class="text-sm" style="color:var(--text-dim)">观察报告：一只腼腆的邪恶生物。</p>
+    </a>
+  </section>
+</main>
+
+<!-- 页脚 -->
+<footer class="site-footer">
+  <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-2">
+    <p>邪恶丸子观测站 · 对邪恶生物的持续观测记录 (◍•ᴗ•◍)</p>
+    <p class="obs-tag">DATA SOURCE: BILIBILI · DAILY SNAPSHOT</p>
+  </div>
+</footer>
+
+</body>
+</html>

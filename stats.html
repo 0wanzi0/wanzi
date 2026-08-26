@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>观测数据 | 邪恶丸子观测站</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://fonts.loli.net/css2?family=ZCOOL+KuaiLe&display=swap"></script>
+<link rel="stylesheet" href="assets/style.css">
+<script src="data/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3">
+      <span class="wanzi-avatar">丸</span>
+      <span class="font-title text-lg" style="color:var(--pink)">邪恶丸子观测站</span>
+    </a>
+    <div class="flex items-center gap-1">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="videos.html" class="nav-link">视频档案</a>
+      <a href="stats.html" class="nav-link active">观测数据</a>
+      <a href="about.html" class="nav-link">关于丸子</a>
+    </div>
+  </div>
+</nav>
+
+<main x-data="{
+  d: window.SITE_DATA,
+  get latest() { return this.d.snapshots[this.d.snapshots.length - 1] || {}; },
+  get prev() { return this.d.snapshots[this.d.snapshots.length - 2] || null; },
+  get followerDiff() {
+    if (!this.prev) return null;
+    return this.latest.follower - this.prev.follower;
+  },
+  get topVideos() {
+    return [...this.d.videos].sort((a, b) => b.play - a.play).slice(0, 10);
+  },
+  fmtNum(n) { return n >= 10000 ? (n / 10000).toFixed(1) + ' 万' : String(n); }
+}" class="max-w-5xl mx-auto px-4 mt-10 mb-20">
+
+  <div class="mb-8">
+    <p class="obs-tag mb-1">SECTOR-02 · OBSERVATION CHAMBER</p>
+    <h1 class="font-title text-4xl">观测数据仓</h1>
+    <p class="mt-2 text-sm" style="color:var(--text-dim)">
+      对邪恶丸子酱_SAMA 的每日观测记录 · 开始观测于 <span x-text="d.snapshots[0]?.date || '—'"></span>
+    </p>
+  </div>
+
+  <!-- 三卡 -->
+  <div class="grid md:grid-cols-3 gap-5 mb-8">
+    <div class="obs-card p-6 text-center">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="obs-tag mb-3">信徒数量 FOLLOWERS</p>
+      <p class="stat-number text-5xl" x-text="latest.follower ?? '—'"></p>
+      <template x-if="followerDiff !== null">
+        <p class="mt-3 text-sm font-mono" :style="{color: followerDiff >= 0 ? 'var(--green)' : 'var(--red)'}"
+           x-text="(followerDiff >= 0 ? '▲ +' : '▼ ') + followerDiff + ' 较昨日'"></p>
+      </template>
+      <template x-if="followerDiff === null">
+        <p class="mt-3 text-xs" style="color:var(--text-faint)">明日开始计算涨跌</p>
+      </template>
+    </div>
+    <div class="obs-card p-6 text-center">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="obs-tag mb-3">累计播放 TOTAL PLAYS</p>
+      <p class="stat-number text-5xl" x-text="latest.total_play != null ? fmtNum(latest.total_play) : '???'"></p>
+      <p class="mt-3 text-xs" style="color:var(--text-faint)"
+         x-text="latest.total_play != null ? '全部作案视频累计' : '档案解锁后同步'"></p>
+    </div>
+    <div class="obs-card p-6 text-center">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="obs-tag mb-3">作案总数 VIDEOS</p>
+      <p class="stat-number text-5xl" x-text="latest.video_count != null ? latest.video_count : '???'"></p>
+      <p class="mt-3 text-xs" style="color:var(--text-faint)"
+         x-text="latest.video_count != null ? '累计投稿数量' : '档案解锁后同步'"></p>
+    </div>
+  </div>
+
+  <!-- 粉丝趋势 -->
+  <div class="obs-card p-6 mb-8" x-init="
+    const snaps = d.snapshots;
+    const dates = snaps.map(s => s.date);
+    const followers = snaps.map(s => s.follower);
+    const drops = [];
+    for (let i = 1; i < snaps.length; i++) {
+      const diff = snaps[i].follower - snaps[i-1].follower;
+      if (diff < 0) drops.push([dates[i], snaps[i].follower, diff]);
+    }
+    const chart = echarts.init($el.querySelector('#trend'));
+    chart.setOption({
+      backgroundColor: 'transparent',
+      grid: { left: 50, right: 24, top: 36, bottom: 34 },
+      tooltip: {
+        trigger: 'axis', backgroundColor: '#1a1230', borderColor: 'rgba(255,122,200,.3)',
+        textStyle: { color: '#ece2f6', fontSize: 12 }
+      },
+      xAxis: {
+        type: 'category', data: dates,
+        axisLine: { lineStyle: { color: '#3c2c5e' } },
+        axisLabel: { color: '#a89cc4', fontSize: 11 },
+        axisTick: { show: false }
+      },
+      yAxis: {
+        type: 'value', scale: true,
+        splitLine: { lineStyle: { color: 'rgba(60,44,94,.4)' } },
+        axisLabel: { color: '#a89cc4', fontSize: 11 }
+      },
+      series: [
+        {
+          name: '粉丝数', type: 'line', data: followers, smooth: true,
+          symbolSize: 7,
+          lineStyle: { color: '#ff7ac8', width: 3,
+            shadowColor: 'rgba(255,122,200,.4)', shadowBlur: 12 },
+          itemStyle: { color: '#ff7ac8' },
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: 'rgba(255,122,200,.28)' },
+              { offset: 1, color: 'rgba(255,122,200,0)' }
+            ])
+          },
+          markPoint: {
+            symbolSize: 46,
+            data: drops.map(x => ({
+              coord: [x[0], x[1]], value: x[2],
+              itemStyle: { color: '#ff6b81' },
+              label: { color: '#fff', fontSize: 10, formatter: '{c}' }
+            }))
+          }
+        }
+      ]
+    });
+    window.addEventListener('resize', () => chart.resize());
+  ">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+    <div class="flex items-baseline justify-between mb-4">
+      <h2 class="font-title text-xl">信徒增长曲线</h2>
+      <p class="text-xs" style="color:var(--text-faint)">红色气泡 = 掉粉警报 · 每日一次快照</p>
+    </div>
+    <div id="trend" style="height: 340px;"></div>
+    <template x-if="d.snapshots.length < 2">
+      <p class="text-center text-xs mt-2" style="color:var(--text-faint)">
+        (⌒▽⌒) 观测刚刚开始，曲线会随着每天的数据积累慢慢长大
+      </p>
+    </template>
+  </div>
+
+  <!-- TOP 视频 -->
+  <div class="obs-card p-6">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+    <div class="flex items-baseline justify-between mb-4">
+      <h2 class="font-title text-xl">最能打的作案记录 TOP 10</h2>
+    </div>
+    <template x-if="topVideos.length > 0">
+      <div x-init="
+        const vids = topVideos.slice().reverse();
+        const chart = echarts.init($el.querySelector('#topbar'));
+        chart.setOption({
+          backgroundColor: 'transparent',
+          grid: { left: 10, right: 60, top: 10, bottom: 10, containLabel: true },
+          tooltip: {
+            backgroundColor: '#1a1230', borderColor: 'rgba(255,122,200,.3)',
+            textStyle: { color: '#ece2f6', fontSize: 12 },
+            formatter: p => vids[p[0].dataIndex] ? vids[p[0].dataIndex].title + '<br/>' + p[0].value + ' 播放' : ''
+          },
+          xAxis: { type: 'value', show: false },
+          yAxis: {
+            type: 'category',
+            data: vids.map(v => v.title.length > 14 ? v.title.slice(0, 14) + '…' : v.title),
+            axisLine: { show: false }, axisTick: { show: false },
+            axisLabel: { color: '#a89cc4', fontSize: 11 }
+          },
+          series: [{
+            type: 'bar', data: vids.map(v => v.play), barWidth: 14,
+            itemStyle: {
+              borderRadius: [0, 7, 7, 0],
+              color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                { offset: 0, color: '#b388ff' },
+                { offset: 1, color: '#ff7ac8' }
+              ])
+            },
+            label: { show: true, position: 'right', color: '#a89cc4', fontSize: 11 }
+          }]
+        });
+        window.addEventListener('resize', () => chart.resize());
+      ">
+        <div id="topbar" style="height: 360px;"></div>
+      </div>
+    </template>
+    <template x-if="topVideos.length === 0">
+      <p class="text-center py-14 text-sm" style="color:var(--text-dim)">
+        🔒 视频档案解锁后，这里会显示播放量最高的作案记录
+      </p>
+    </template>
+  </div>
+
+  <p class="text-center text-xs mt-8" style="color:var(--text-faint)">
+    数据快照时间：<span x-text="d.updated"></span> · 来源：B站公开数据 · 每日自动观测
+  </p>
+</main>
+
+<footer class="site-footer">
+  <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-2">
+    <p>邪恶丸子观测站 · 对邪恶生物的持续观测记录 (◍•ᴗ•◍)</p>
+    <p class="obs-tag">DATA SOURCE: BILIBILI · DAILY SNAPSHOT</p>
+  </div>
+</footer>
+
+</body>
+</html>
